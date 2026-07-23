@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<robot name="ur3e">
+  <link name="base_link">
+    <visual><origin xyz="0 0 0" rpy="0 0 3.141592654"/><geometry><mesh filename="dae/base.dae"/></geometry></visual>
+  </link>
+  <link name="shoulder_link">
+    <visual><origin xyz="0 0 0" rpy="0 0 3.141592654"/><geometry><mesh filename="dae/shoulder.dae"/></geometry></visual>
+  </link>
+  <link name="upper_arm_link">
+    <visual><origin xyz="0 0 0.120" rpy="1.570796327 0 -1.570796327"/><geometry><mesh filename="dae/upperarm.dae"/></geometry></visual>
+  </link>
+  <link name="forearm_link">
+    <visual><origin xyz="0 0 0.027" rpy="1.570796327 0 -1.570796327"/><geometry><mesh filename="dae/forearm.dae"/></geometry></visual>
+  </link>
+  <link name="wrist_1_link">
+    <visual><origin xyz="0 0 -0.104" rpy="1.570796327 0 0"/><geometry><mesh filename="dae/wrist1.dae"/></geometry></visual>
+  </link>
+  <link name="wrist_2_link">
+    <visual><origin xyz="0 0 -0.08535" rpy="0 0 0"/><geometry><mesh filename="dae/wrist2.dae"/></geometry></visual>
+  </link>
+  <link name="wrist_3_link">
+    <visual><origin xyz="0 0 -0.0921" rpy="1.570796327 0 0"/><geometry><mesh filename="dae/wrist3.dae"/></geometry></visual>
+  </link>
+  <link name="flange"/>
+
+  <joint name="shoulder_pan_joint" type="revolute">
+    <parent link="base_link"/><child link="shoulder_link"/>
+    <origin xyz="0 0 0.15185" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-6.283" upper="6.283" effort="56" velocity="3.14"/>
+  </joint>
+  <joint name="shoulder_lift_joint" type="revolute">
+    <parent link="shoulder_link"/><child link="upper_arm_link"/>
+    <origin xyz="0 0 0" rpy="1.570796327 0 0"/><axis xyz="0 0 1"/><limit lower="-6.283" upper="6.283" effort="56" velocity="3.14"/>
+  </joint>
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link"/><child link="forearm_link"/>
+    <origin xyz="-0.24355 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-3.142" upper="3.142" effort="28" velocity="3.14"/>
+  </joint>
+  <joint name="wrist_1_joint" type="revolute">
+    <parent link="forearm_link"/><child link="wrist_1_link"/>
+    <origin xyz="-0.2132 0 0.13105" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-6.283" upper="6.283" effort="12" velocity="6.28"/>
+  </joint>
+  <joint name="wrist_2_joint" type="revolute">
+    <parent link="wrist_1_link"/><child link="wrist_2_link"/>
+    <origin xyz="0 -0.08535 0" rpy="1.570796327 0 0"/><axis xyz="0 0 1"/><limit lower="-6.283" upper="6.283" effort="12" velocity="6.28"/>
+  </joint>
+  <joint name="wrist_3_joint" type="continuous">
+    <parent link="wrist_2_link"/><child link="wrist_3_link"/>
+    <origin xyz="0 0.0921 0" rpy="1.570796327 3.141592654 3.141592654"/><axis xyz="0 0 1"/><limit effort="12" velocity="6.28"/>
+  </joint>
+  <joint name="wrist_3_flange" type="fixed">
+    <parent link="wrist_3_link"/><child link="flange"/><origin xyz="0 0 0" rpy="0 -1.570796327 -1.570796327"/>
+  </joint>
+</robot>
