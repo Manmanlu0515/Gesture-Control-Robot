@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UR3e Gesture Lab</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
+</head>
+<body>
+  <main class="experience">
+    <video id="camera" autoplay playsinline muted></video>
+    <canvas id="handCanvas"></canvas>
+    <div class="camera-grade"></div>
+    <canvas id="robotCanvas" aria-label="Interactive UR3e robot"></canvas>
+    <div id="tcpTarget" aria-hidden="true"></div>
+    <div id="handCursor" aria-hidden="true"></div>
+
+    <header class="hud-top">
+      <div class="brand"><span class="brand-mark"><i></i></span><b>UR3e</b><em>GESTURE LAB</em></div>
+      <div class="tracking"><i id="trackingDot"></i><span id="trackingLabel">CAMERA OFF</span></div>
+      <button class="icon-button" id="fullscreenButton" aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button>
+    </header>
+
+    <section class="start-panel" id="startPanel">
+      <span class="eyebrow">CAMERA-BASED ROBOT CONTROL</span>
+      <h1>Move with<br/>your hands.</h1>
+      <p>Open your hand to aim. Spread thumb + index to scale.<br/>Make a fist to grab, then move your fist to guide.</p>
+      <button id="cameraButton"><i>◎</i> START CAMERA</button>
+      <small>Camera frames stay in this browser.</small>
+    </section>
+
+    <div class="gesture-state" id="gestureState">
+      <span>GESTURE</span><strong id="gestureLabel">WAITING</strong><i><em id="confidenceBar"></em></i>
+    </div>
+
+    <footer class="gesture-guide">
+      <div><i class="hand-icon">✋</i><span><b>ONE HAND</b> Open = aim · Fingers = scale · Fist = grab</span></div>
+      <div><i class="hands-icon">↔</i><span><b>TWO HANDS</b> Move together to rotate</span></div>
+      <div class="mouse-guide"><b>BACKUP</b> Drag TCP to guide · Background to orbit</div>
+    </footer>
+  </main>
+
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/":"https://cdn.jsdelivr.net/npm/three@0.160.0/"}}</script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script type="module" src="./app.js?v=6"></script>
+</body>
+</html>
